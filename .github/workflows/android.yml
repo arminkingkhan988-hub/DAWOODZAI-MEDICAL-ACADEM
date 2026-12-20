@@ -1,4 +1,4 @@
-name: Build DAWOODZAI MEDICAL ACADEM APK
+name: Build DAWOODZAI MEDICAL ACADEM
 
 on:
 workflow_dispatch:
