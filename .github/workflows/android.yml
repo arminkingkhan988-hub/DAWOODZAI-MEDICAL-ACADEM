@@ -10,12 +10,7 @@ permissions:
   contents: read
 jobs:
   build:
-        - name: Download Gradle Wrapper JAR
-        run: |
-          cd "$PROJECT_DIR"
-          mkdir -p gradle/wrapper
-          curl -fL https://raw.githubusercontent.com/gradle/gradle/v9.3.1/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
-    name: Build Android APk
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -34,9 +29,7 @@ jobs:
       - name: Find Android Project
         run: |
           echo "Searching for Android project..."
-          find . -maxdepth 6 -type f -name gradlew
-
-          PROJECT_DIR=$(find . -maxdepth 6 -type f -name gradlew -print -quit | xargs dirname)
+          PROJECT_DIR=$(find . -maxdepth 6 -type f -name gradlew -print -quit | xargs -r dirname)
 
           if [ -z "$PROJECT_DIR" ]; then
             echo "ERROR: gradlew file not found!"
@@ -45,6 +38,13 @@ jobs:
 
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
           echo "Android project found: $PROJECT_DIR"
+
+      - name: Download Gradle Wrapper JAR
+        run: |
+          cd "$PROJECT_DIR"
+          mkdir -p gradle/wrapper
+          curl -fL https://raw.githubusercontent.com/gradle/gradle/v9.3.1/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
+          ls -lh gradle/wrapper/gradle-wrapper.jar
 
       - name: Build Android APK
         run: |
