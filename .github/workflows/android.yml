@@ -10,7 +10,12 @@ permissions:
   contents: read
 jobs:
   build:
-    name: Build Android APK
+        - name: Download Gradle Wrapper JAR
+        run: |
+          cd "$PROJECT_DIR"
+          mkdir -p gradle/wrapper
+          curl -fL https://raw.githubusercontent.com/gradle/gradle/v9.3.1/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar
+    name: Build Android APk
     runs-on: ubuntu-latest
 
     steps:
