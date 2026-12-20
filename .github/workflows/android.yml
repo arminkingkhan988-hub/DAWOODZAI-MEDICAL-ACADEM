@@ -8,6 +8,7 @@ branches:
 
 permissions:
 contents: read
+
 jobs:
 build:
 name: Build Android APK
