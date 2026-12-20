@@ -28,12 +28,29 @@ jobs:
 
       - name: Find Android Project
         run: |
-          pwd
-          ls -la
-          find . -maxdepth 5 -type f -name gradlew
-          find . -maxdepth 5 -type f -name settings.gradle
-          find . -maxdepth 5 -type d -name app
+          echo "Searching for Android project..."
+          find . -maxdepth 6 -type f -name gradlew
+
+          PROJECT_DIR=$(find . -maxdepth 6 -type f -name gradlew -print -quit | xargs dirname)
+
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "ERROR: gradlew file not found!"
+            exit 1
+          fi
+
+          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+          echo "Android project found: $PROJECT_DIR"
+
+      - name: Build Android APK
+        run: |
+          cd "$PROJECT_DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
-        if: always()
-        run: echo "Project inspection completed"
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAWOODZAI-MEDICAL-ACADEM-APK
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
